@@ -46,24 +46,45 @@ entradaDeDados.question('Digite o nome do aluno: ', function (nomeA) {
                                         if(validacao){
                                             let media = calculos.calcularMedia(nota1, nota2, nota3, nota4)
                                             let sexoAlunoReal = calculos.validarGeneroAluno(sexoAluno)
-                                            let sexoProfessorReal = calculos.validarGeneroAluno(sexoProfessor)
+                                            let sexoProfessorReal = calculos.validarGeneroProfessor(sexoProfessor)
 
                                             
                                             let classificacao = calculos.identificarStatus(media)
-                                            console.log(classificacao)
+                                            
                                             if(classificacao === 'EXAME'){
+                                                console.log('Você está de EXAME')
                                                 entradaDeDados.question('Digite a nota do exame: ', function(ntExame){
                                                     let notaExame = ntExame
                                                     let resultadoExame = calculos.calcularResultadoExame(media, notaExame)
-                                                    if(resultadoExame){
-                                                        console.log('Você foi APROVADO')
+                                                    if(resultadoExame > 60){
+                                                        console.log('\nO(A) ' + sexoAlunoReal + ': ' + nomeAluno + ' foi APROVADO(A) na disciplina: ' + disciplinaFeita + '\n'
+                                                            + 'Curso: ' + cursoFeito + '\n'
+                                                            + sexoProfessorReal + ': ' + nomeProfessor +'\n'
+                                                            +'Notas do aluno: ' + nota1 + ', ' + nota2 + ', ' + nota3 +  ', ' + nota4 + ', ' + notaExame + '\n'
+                                                            +'Média Final: ' + media + '\n'
+                                                            +'Média Final do Exame: ' + resultadoExame
+                                                            
+                                                        )
                                                     }else{
-                                                        console.log('Você foi REPROVADO')
+                                                        console.log('\nO(A) ' + sexoAlunoReal + ': '+ nomeAluno + ' foi REPROVADO(A) na disciplina: ' + disciplinaFeita + '\n'
+                                                            + 'Curso: ' + cursoFeito + '\n'
+                                                            + sexoProfessorReal + ': ' + nomeProfessor +'\n'
+                                                            +'Notas do aluno: ' + nota1 + ', ' + nota2 + ', ' + nota3 +  ', ' + nota4 + ', ' + notaExame + '\n'
+                                                            +'Média Final: ' + media + '\n'
+                                                            +'Média Final do Exame: ' + resultadoExame
+                                                            
+                                                        )
                                                     }
                                                 })
 
                                             }else{
-                                                console.log('Você foi ' + classificacao)
+                                                console.log('\nO(A) ' + sexoAlunoReal + ': ' + nomeAluno +' foi '+ classificacao + '(A) na disciplina: ' + disciplinaFeita + '\n'
+                                                    + 'Curso: ' + cursoFeito + '\n'
+                                                    + sexoProfessorReal + ': ' + nomeProfessor +'\n'
+                                                    +'Notas do aluno: ' + nota1 + ', ' + nota2 + ', ' + nota3 +  ', ' + nota4 + '\n'
+                                                    +'Média Final: ' + media 
+                                                    
+                                                )
                                             }
 
                                         }else{

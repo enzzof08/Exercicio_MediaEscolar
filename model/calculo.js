@@ -6,7 +6,7 @@ const validarDados = function(nt1, nt2, nt3, nt4, sexoA, sexoP){
     let sexoAluno = sexoA.toUpperCase()
     let sexoProfessor = sexoP.toUpperCase()
 
-    if(isNaN(nota1) && isNaN(nota2) && isNaN(nota3) && isNaN(nota4)){
+    if(isNaN(nota1) || isNaN(nota2) || isNaN(nota3) || isNaN(nota4)){
         return false
 
     }else if (nota1 < 0 || nota1 > 100 || nota2 < 0 || nota2 > 100 || nota3 < 0 || nota3 > 100 || nota4 < 0 || nota4 > 100){
@@ -14,7 +14,7 @@ const validarDados = function(nt1, nt2, nt3, nt4, sexoA, sexoP){
 
     }else if(nota1 == '' || nota1 == '' || nota2 == '' || nota2 == '' || nota3 == '' || nota3 == '' || nota4 == '' || nota4 == ''){
         return false
-    }else if (sexoAluno != 'MASCULINO' || sexoAluno != 'FEMININO' || sexoProfessor != 'MASCULINO' || sexoProfessor != 'FEMININO'){
+    }else if ((sexoAluno !== 'MASCULINO' && sexoAluno !== 'FEMININO') || (sexoProfessor !== 'MASCULINO' && sexoProfessor !== 'FEMININO')){
         return false
     }
     else{
@@ -30,6 +30,7 @@ const calcularMedia = function(nt1, nt2, nt3, nt4){
 
     let resultado
     resultado = (nota1 + nota2 + nota3 + nota4) / 4
+    
     return resultado
 
 
@@ -58,33 +59,34 @@ const calcularResultadoExame = function(media, ntExame){
     let mediaNotas = Number(media)
     let notaExame = Number(ntExame)
     let resultado = (mediaNotas + notaExame)/2
-    console.log(resultado)
-    if(resultado > 60){
-        return true
-    }else{
-        return false
-    }
+    
+
+    return resultado
     
 }
 const validarGeneroAluno = function(sexo){
-    let sexoAluno  
+    let sexoAluno = sexo.toUpperCase()
     let sexoAlunoReal
 
     if (sexoAluno === 'MASCULINO'){
         sexoAlunoReal = 'Aluno'
-    }else{
+        return sexoAlunoReal
+    }else if (sexoAluno === 'FEMININO'){
         sexoAlunoReal = 'Aluna'
+        return sexoAlunoReal
     }
 
 }
 const validarGeneroProfessor = function(sexo){
-    let sexoProfessor
+    let sexoProfessor = sexo.toUpperCase()
     let sexoProfessorReal
 
     if (sexoProfessor === 'MASCULINO'){
         sexoProfessorReal = 'Professor'
+        return sexoProfessorReal
     }else{
         sexoProfessorReal = 'Professora'
+        return sexoProfessorReal
     }
 
 
