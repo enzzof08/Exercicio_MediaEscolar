@@ -6,16 +6,16 @@ const entradaDeDados = readline.createInterface({
 
 
 
-entradaDeDados.question('Digite o nome do aluno: ', function (nomeA) {
+entradaDeDados.question('Digite o nome do(a) aluno(a): ', function (nomeA) {
     let nomeAluno = nomeA
 
-    entradaDeDados.question('Digite o sexo do aluno: ', function(sexoA){
+    entradaDeDados.question('Digite o sexo do(a) aluno(a): ', function(sexoA){
         let sexoAluno = sexoA
 
-        entradaDeDados.question('Digite o nome do professor: ', function(nomeP){
+        entradaDeDados.question('Digite o nome do(a) professor(a): ', function(nomeP){
             let nomeProfessor = nomeP
 
-            entradaDeDados.question('Digite o sexo do professor: ', function(sexoP){
+            entradaDeDados.question('Digite o sexo do(a) professor(a): ', function(sexoP){
                 let sexoProfessor  = sexoP
 
                 entradaDeDados.question('Digite o curso: ', function(curso){
